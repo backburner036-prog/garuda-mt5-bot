@@ -12,6 +12,8 @@ A demo-only MetaTrader 5 trading bot in Python. It talks to a broker MT5
 [mt5direct](https://github.com/rhamaxv/mt5direct) client (MIT, installed
 from PyPI, not vendored here), so no desktop terminal is needed.
 
+**Docs:** [FAQ](FAQ.md) for beginners · [AGENTS.md](AGENTS.md) if an AI agent is setting this up with you · [CHANGELOG](CHANGELOG.md)
+
 > **DEMO ONLY. Not financial advice.**
 > The scalp lane uses uncapped x2 martingale. In our own historical
 > backtest that configuration went bankrupt at trade 16, and Monte Carlo
@@ -407,6 +409,9 @@ python -c "import tests.test_strategy as t; [getattr(t,n)() for n in dir(t) if n
 - `garuda/client.py` — mt5direct wrapper, fail-closed state reads.
 - `garuda/wizard.py` — capital/strategy setup wizard, risk explained.
 - `garuda/bot.py` — CLI, dry-run by default.
+- `AGENTS.md` — instructions for AI agents/bots helping a user.
+- `FAQ.md` — plain-language beginner answers.
+- `CHANGELOG.md` — release notes.
 
 ## Attribution
 
