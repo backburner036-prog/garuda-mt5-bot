@@ -40,6 +40,21 @@ beyond SL or the signal is stale by more than 0.5x ATR), a `KILL` file
 switch, fail-closed state reads (unreadable positions/PnL reject the
 order instead of guessing), and unknown symbols fail closed.
 
+
+## Backtest numbers (honest, not a promise)
+
+- **Scalp XAUUSD M15** (MACD cross + RSI7 filter, SL 1xATR / TP 2xATR):
+  backtest 14 Dec 2026, n=551 trades, **win rate 38.1%**, EV +0.106R
+  before martingale sizing. The win rate is low because TP is 2x SL;
+  the lane lives or dies on risk:reward, not on winning often.
+- **Donchian H1**: backtest win rate about **36%** (n=611 on gold
+  futures data), also RR-driven, with drawdowns larger than a small
+  account. No configuration passed our own 70%/77% win-rate bar.
+- With uncapped x2 martingale on the scalp lane, our historical run
+  went bankrupt at trade 16 and Monte Carlo put bankruptcy at 99.69%.
+
+Past backtests do not predict future results. Demo only.
+
 ## Tutorial: from zero to a demo signal
 
 ### 1. Get a free MT5 demo account
