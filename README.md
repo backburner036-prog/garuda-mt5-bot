@@ -67,6 +67,57 @@ Past backtests do not predict future results. Demo only.
 > account, watch it run, and never connect it to funds you cannot afford
 > to lose. Your money, your decision, your responsibility.
 
+## Before you trade: choose capital and strategy
+
+Run the setup wizard first. It asks two questions — **how much demo
+capital** and **which strategy** — explains every option, warns you
+honestly when the capital is too small for the strategy, and saves
+your choice locally to `state/setup.json` (git-ignored, no secrets).
+It needs no login and sends no orders:
+
+```bash
+python -m garuda setup
+# or non-interactive:
+python -m garuda setup --capital 1000 --strategy donchian --yes
+```
+
+### Capital options: $100 / $500 / $1,000 / custom
+
+Bigger demo capital does not make a strategy good; it only changes
+how much one loss hurts.
+
+| Demo capital | Donchian only (max risk $40/trade) | Scalp or both (martingale x2, no cap) |
+|---|---|---|
+| $100 | Too small: one max loss = 40% of the account | Very high risk: expect blow-up, learning only |
+| $500 | Aggressive: one max loss = 8% | Very high risk: expect blow-up, learning only |
+| $1,000 | Reasonable demo size: one max loss = about 4% | Very high risk: still far below the roughly $34,987 needed to survive a 12-loss streak |
+| Custom | Wizard computes the same verdict for your amount | No amount makes uncapped martingale safe (Monte Carlo bankruptcy 99.69%) |
+
+**Honest minimums:** Donchian only — $1,000 demo recommended.
+Scalp/both — no safe minimum; about $34,987 only survives a 12-loss
+streak, and bankruptcy is still the expected end.
+
+### Strategy options
+
+1. **Scalp only** — XAUUSD M15, MACD cross + RSI(7) filter, SL
+   1x ATR / TP 2x ATR, base lot 0.01 doubling after every losing
+   close with **no cap**. Backtest win rate about **38.1%**
+   (n=551). Highest risk: bankrupt at trade 16 in our historical
+   run. Guards: max 1 position, KILL file, live-price revalidation;
+   no dollar risk cap.
+2. **Donchian only** — XAUUSD + BTCUSD H1 Donchian-20 breakout,
+   flat lot 0.01 (never doubles), SL 1x ATR / TP 2x ATR. Backtest
+   win rate about **36%** (n=611). Lowest risk of the three, still
+   not safe. Guards: max risk $40 per trade, daily stop -$40,
+   max 1 position, KILL file, live-price revalidation.
+3. **Both** — max 1 open position total, scalp has priority,
+   Donchian only when flat. Risk is dominated by the scalp
+   martingale, so judge capital exactly like "scalp only".
+
+Demo only, dry-run by default. If you run this with real money,
+that is entirely your own decision and responsibility; the author
+(AKAS / Aksara Labs) is not responsible for any losses.
+
 ## Tutorial: from zero to a demo signal
 
 ### 1. Get a free MT5 demo account
@@ -97,6 +148,12 @@ set -a; source .env; set +a
 `GARUDA_DEMO_CONFIRMED=yes` is mandatory: the bot refuses to start
 without it. That is a deliberate speed bump, not a guarantee — only
 ever point it at a demo account.
+
+Then choose capital and strategy with the wizard (no login needed):
+
+```bash
+python -m garuda setup
+```
 
 ### 4. Check the connection and read signals (no orders)
 
@@ -145,6 +202,7 @@ python -c "import tests.test_strategy as t; [getattr(t,n)() for n in dir(t) if n
 - `garuda/strategy.py` — rules, martingale state, guards (pure, tested).
 - `garuda/config.py` — environment-only config, demo confirmation gate.
 - `garuda/client.py` — mt5direct wrapper, fail-closed state reads.
+- `garuda/wizard.py` — capital/strategy setup wizard, risk explained.
 - `garuda/bot.py` — CLI, dry-run by default.
 
 ## Attribution

@@ -1,4 +1,7 @@
-"""CLI: check | signal | scalp-signal | scalp-open | buy | sell | positions | close.
+"""CLI: setup | check | signal | scalp-signal | scalp-open | buy | sell | positions | close.
+
+`setup` is the capital/strategy wizard: no login, no orders, it only
+explains the options and saves the choice locally (state/setup.json).
 
 Order commands are dry-run by default. Pass --execute-demo to send
 an order to your DEMO account. There is no live-money mode.
@@ -7,6 +10,7 @@ import argparse
 
 from . import client as gw
 from . import strategy
+from . import wizard
 from .config import load_config
 
 
@@ -109,6 +113,17 @@ def _donchian_order(cfg, client, symbol, direction, lot, sl, tp, execute):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="garuda-mt5-bot")
     sub = parser.add_subparsers(dest="cmd", required=True)
+    p_setup = sub.add_parser(
+        "setup", help="wizard: choose demo capital + strategy, "
+                      "with risk explained (no login, no orders)")
+    p_setup.add_argument("--capital", type=float, default=None,
+                         help="demo capital in USD (skip the prompt)")
+    p_setup.add_argument("--strategy", choices=sorted(wizard.STRATEGIES),
+                         default=None, help="skip the prompt")
+    p_setup.add_argument("--config", default=wizard.DEFAULT_SETUP_PATH,
+                         help="where to save the local setup JSON")
+    p_setup.add_argument("--yes", action="store_true",
+                         help="save without the confirmation prompt")
     sub.add_parser("check")
     sub.add_parser("positions")
     p_sig = sub.add_parser("signal")
@@ -128,6 +143,12 @@ def main(argv=None):
     p_close.add_argument("--execute-demo", action="store_true")
     args = parser.parse_args(argv)
 
+    if args.cmd == "setup":
+        # Wizard runs before any config/login: it needs no credentials
+        # and cannot place orders.
+        wizard.run_wizard(path=args.config, capital=args.capital,
+                          strategy=args.strategy, assume_yes=args.yes)
+        return
     cfg = load_config()
     client = gw.connect(cfg)
     if args.cmd == "check":
