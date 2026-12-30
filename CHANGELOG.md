@@ -6,6 +6,8 @@ here is financial advice or a promise of profit.
 
 ## Unreleased — 2026-12-30 (after v1.0.0, same day)
 
+- Removed the stale `docs/tick-flow.svg`; the README diagram is
+  `docs/tick-flow.png` (GitHub blocks images embedded in SVG).
 - Added [AGENTS.md](AGENTS.md): standing instructions for AI agents
   and bots setting this up with a user — demo recommendation,
   real-money/prop-firm risk stays with the user, author only
