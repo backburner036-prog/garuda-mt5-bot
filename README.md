@@ -2,7 +2,7 @@
 
 Built by **AKAS — Aksara Labs** (https://aksaralabs.xyz).
 
-[[![CI](https://github.com/backburner036-prog/garuda-mt5-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/backburner036-prog/garuda-mt5-bot/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/backburner036-prog/garuda-mt5-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/backburner036-prog/garuda-mt5-bot/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A demo-only MetaTrader 5 trading bot in Python. It talks to a broker MT5
 **Web Terminal** through the free
@@ -54,6 +54,12 @@ order instead of guessing), and unknown symbols fail closed.
   went bankrupt at trade 16 and Monte Carlo put bankruptcy at 99.69%.
 
 Past backtests do not predict future results. Demo only.
+
+
+> **Before you install: be careful with your money.** This bot can lose
+> money fast, especially the martingale lane. Install it only on a demo
+> account, watch it run, and never connect it to funds you cannot afford
+> to lose. Your money, your decision, your responsibility.
 
 ## Tutorial: from zero to a demo signal
 
