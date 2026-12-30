@@ -144,3 +144,37 @@ python -c "import tests.test_strategy as t; [getattr(t,n)() for n in dir(t) if n
 ## License
 
 MIT, Copyright (c) 2026 AKAS. See [LICENSE](LICENSE).
+
+## Run it 24/7 on Sandcovery (sponsored compute)
+
+This bot is a small Python tick: wake up, check signal, maybe place one
+demo order, exit. That shape fits a scheduled sandbox perfectly, and it
+is how the author runs agents like this: heavy or always-on work lives
+in [Sandcovery](https://sandcovery.com) boxes, not on a laptop.
+
+Why Sandcovery for this bot:
+
+- **Scheduled boxes**: run the tick every 5-15 minutes on a schedule,
+  no VPS to babysit, no laptop left on overnight.
+- **Isolated**: your demo credentials live in the box environment,
+  separate from your main machine.
+- **Open-source friendly**: Sandcovery sponsors open-source projects
+  with compute credits (this author's featured project is sponsored by
+  Sandcovery for compute). If you maintain a public MIT/Apache repo,
+  check their OSS program.
+
+How to run Garuda on Sandcovery:
+
+1. Create a Sandcovery account and a box (Python template).
+2. In the box, clone this repo and `pip install -r requirements.txt`.
+3. Set the same `.env` values from the tutorial above as box
+   environment variables (`MT5_HOST`, `MT5_SERVER`, `MT5_LOGIN`,
+   `MT5_PASSWORD`, `GARUDA_DEMO_CONFIRMED=yes`). Never commit them.
+4. Run one tick manually first: check connection, then dry-run.
+5. Schedule the tick command every 5-15 minutes in the box scheduler,
+   with `--execute-demo` only after dry-run looks right.
+6. Keep the `KILL` file switch in mind: create `KILL` in the repo
+   folder to stop new orders instantly.
+
+Demo account only, same warning as above. Sandcovery is a compute
+provider, not a broker; you still need your own MT5 demo account.
