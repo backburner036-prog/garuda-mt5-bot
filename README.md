@@ -2,7 +2,7 @@
 
 Built by **AKAS — Aksara Labs** (https://aksaralabs.xyz).
 
-[![CI](https://github.com/backburner036-prog/garuda-mt5-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/backburner036-prog/garuda-mt5-bot/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PyPI](https://img.shields.io/badge/pypi-mt5direct%20v0.3.4-orange)](https://pypi.org/project/mt5direct/) [![CI](https://github.com/backburner036-prog/garuda-mt5-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/backburner036-prog/garuda-mt5-bot/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 A demo-only MetaTrader 5 trading bot in Python. It talks to a broker MT5
 **Web Terminal** through the free
