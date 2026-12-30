@@ -122,3 +122,9 @@ agents the safety rules they must follow with you.
 Already a pro? Skip the tutorial — the README invites your
 critique in Issues/PRs instead, especially any way this bot can
 lose money that the warnings do not cover yet.
+
+**Where do I ask questions or critique the strategy?**
+GitHub Discussions on this repo are open — pros especially: strategy and
+risk critique, backtest reproduction or refutation, and execution notes
+(slippage, spread, symbol suffixes) are all welcome there or as Issues.
+Demo only; never paste your MT5 password into a discussion, issue, or chat.
