@@ -21,7 +21,12 @@ from PyPI, not vendored here), so no desktop terminal is needed.
 > simulation put the bankruptcy probability at **99.69%**. Martingale
 > does not create an edge; it trades many small wins for a near-certain
 > eventual blow-up. Run this on a demo account to learn how it behaves.
-> Never run it on live money. **Demo use only: if you run this with real money, that is entirely your own decision and responsibility. The author (AKAS / Aksara Labs) is not responsible for any losses, damages, or consequences from real-money use.**
+> **Demo is what I recommend — this is not an invitation to trade real
+> money. But if you choose to use a real-money account anyway, that is
+> entirely your choice: it is your money, your decision, and your
+> responsibility. I cannot and will not force my will on you. The
+> author (AKAS / Aksara Labs) is not responsible for any losses,
+> damages, or consequences from real-money use.**
 >
 > This project is not affiliated with MetaQuotes. MetaTrader and MT5 are
 > trademarks of MetaQuotes Ltd.
@@ -65,7 +70,10 @@ Past backtests do not predict future results. Demo only.
 > **Before you install: be careful with your money.** This bot can lose
 > money fast, especially the martingale lane. Install it only on a demo
 > account, watch it run, and never connect it to funds you cannot afford
-> to lose. Your money, your decision, your responsibility.
+> to lose. If you still choose a real-money account, that is your
+> choice — your money, your decision, your responsibility. I cannot
+> and will not force my will on you, and I am not responsible for
+> what happens to your money.
 
 ## Before you trade: choose capital and strategy
 
@@ -114,9 +122,12 @@ streak, and bankruptcy is still the expected end.
    Donchian only when flat. Risk is dominated by the scalp
    martingale, so judge capital exactly like "scalp only".
 
-Demo only, dry-run by default. If you run this with real money,
-that is entirely your own decision and responsibility; the author
-(AKAS / Aksara Labs) is not responsible for any losses.
+Demo is the recommendation, dry-run by default — not an invitation
+to trade real money. If you choose a real-money account anyway, that
+is entirely your choice: your money, your decision, your
+responsibility. I cannot and will not force my will on you; the
+author (AKAS / Aksara Labs) is not responsible for any losses,
+damages, or consequences from real-money use.
 
 ## New to this? Let an AI agent set it up with you
 
