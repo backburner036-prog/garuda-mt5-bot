@@ -1,5 +1,8 @@
 # Garuda MT5 Bot
 
+![Garuda](docs/garuda-banner.webp)
+
+
 Built by **AKAS — Aksara Labs** (https://aksaralabs.xyz).
 
 [![PyPI](https://img.shields.io/badge/pypi-mt5direct%20v0.3.4-orange)](https://pypi.org/project/mt5direct/) [![CI](https://github.com/backburner036-prog/garuda-mt5-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/backburner036-prog/garuda-mt5-bot/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
