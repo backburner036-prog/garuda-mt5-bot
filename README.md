@@ -456,3 +456,5 @@ How to run Garuda on Sandcovery:
 
 Demo account only, same warning as above. Sandcovery is a compute
 provider, not a broker; you still need your own MT5 demo account.
+
+**Docs:** [Troubleshooting](docs/TROUBLESHOOTING.md)
