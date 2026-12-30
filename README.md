@@ -15,7 +15,7 @@ from PyPI, not vendored here), so no desktop terminal is needed.
 > simulation put the bankruptcy probability at **99.69%**. Martingale
 > does not create an edge; it trades many small wins for a near-certain
 > eventual blow-up. Run this on a demo account to learn how it behaves.
-> Never run it on live money.
+> Never run it on live money. **Demo use only: if you run this with real money, that is entirely your own decision and responsibility. The author (AKAS / Aksara Labs) is not responsible for any losses, damages, or consequences from real-money use.**
 >
 > This project is not affiliated with MetaQuotes. MetaTrader and MT5 are
 > trademarks of MetaQuotes Ltd.
