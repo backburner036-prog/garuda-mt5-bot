@@ -118,6 +118,115 @@ Demo only, dry-run by default. If you run this with real money,
 that is entirely your own decision and responsibility; the author
 (AKAS / Aksara Labs) is not responsible for any losses.
 
+## New to this? Let an AI agent set it up with you
+
+You do not need to be a programmer. Give an AI assistant the link to
+this repository and let it walk you through the tutorial below, step
+by step. Whichever assistant you use, three rules never change:
+
+1. **Demo account only.** Never connect this bot to real money.
+2. **Never paste your MT5 password into a chat** — not to Muse, not
+   to Grok, not to any agent. You type it yourself into your local
+   `.env` file (or your box's environment settings), nowhere else.
+3. **Dry-run first.** The bot sends no orders by default; only add
+   `--execute-demo` after you have seen a dry-run behave and you
+   understand the martingale warning at the top of this page.
+
+### With Muse
+
+Open Muse, paste the repository link, then copy-paste this prompt:
+
+```text
+Help me run this demo-only trading bot:
+https://github.com/backburner036-prog/garuda-mt5-bot
+
+1. Clone the repo and read the README first, then explain the risks
+   to me in simple words before installing anything.
+2. Install the dependencies and run the setup wizard
+   (python -m garuda setup). Ask me how much DEMO capital I have
+   and which strategy I want, and explain each option's risk.
+3. I will create my own free MT5 demo account and fill in .env
+   myself. Do not ask me for my password, and never commit .env.
+4. Verify the connection (python -m garuda check), run the tests,
+   then do a dry-run. Do not execute any order until I say so.
+5. Show me how to stop everything with the KILL file.
+```
+
+If your Muse can run commands on your machine or in a sandbox, it
+can do the cloning, installing, and testing for you; you only create
+the demo account and type your own credentials into `.env`. If it
+cannot run commands, ask it for one step at a time and paste back
+what your terminal prints (never your password).
+
+### With Grok
+
+Open Grok, paste the repository link, then copy-paste this prompt:
+
+```text
+Help me run this demo-only trading bot:
+https://github.com/backburner036-prog/garuda-mt5-bot
+
+Read the README and explain the risks in simple words first.
+Then guide me step by step: clone, install dependencies, run the
+setup wizard (python -m garuda setup) so I choose demo capital and
+strategy with the risk explained, and check the connection.
+I will create my own free MT5 demo account and fill in .env myself
+- do not ask for my password. Dry-run only until I say otherwise,
+and show me the KILL file switch.
+```
+
+Depending on the Grok version or plan you use, it may not be able to
+run code or use a terminal for you. That is fine: ask it for the
+exact commands one at a time, run them yourself on your computer or
+in a cloud box, and paste back the output (never your password) so
+it can check each step with you.
+
+### With another AI agent (Devin, OpenHands, Cursor, ...)
+
+Any coding agent that can clone a public repo can set this up. Give
+it the repository link and a brief like this:
+
+```text
+Task: set up https://github.com/backburner036-prog/garuda-mt5-bot
+for a beginner, demo only.
+- Read the README fully first, including the risk warnings.
+- Clone, install requirements, run the test suite.
+- Run the setup wizard (python -m garuda setup) with my chosen
+  demo capital and strategy; explain the verdict to me.
+- I provide demo credentials via local .env myself. Never ask for,
+  print, log, or commit secrets. .env stays out of git.
+- Verify with python -m garuda check, then dry-run only.
+  Do not add --execute-demo without my explicit confirmation.
+- Confirm the KILL file switch works, and report what you did.
+```
+
+The same brief works for other agents and IDE assistants; adjust the
+names, keep the rules. If an agent asks for your password in chat,
+asks to connect a real-money account, or wants to skip the dry-run,
+stop and do not use it for this.
+
+### Already a pro? Skip the tutorial - we want your feedback
+
+If you trade or build trading systems yourself, you do not need the
+walkthrough above. What this project needs from you is criticism.
+Open an [issue](https://github.com/backburner036-prog/garuda-mt5-bot/issues)
+or a pull request, especially on:
+
+- **Strategy and risk**: is the scalp martingale sizing, the
+  Donchian $40 guard, or the max-1-position rule wrong somewhere?
+- **Backtest honesty**: our win rates (scalp 38.1% n=551, Donchian
+  about 36% n=611) and the 99.69% Monte Carlo bankruptcy figure -
+  can you reproduce or refute them? What data or method would you
+  trust more?
+- **Execution reality**: slippage, spread, broker symbol suffixes,
+  Web Terminal quirks, stale-signal handling - where would this
+  break on a real demo feed?
+- **Code and tests**: guard gaps, fail-closed holes, missing tests.
+
+Concrete numbers and reproducible checks beat opinions. If you find
+a way this bot loses money that the README does not already warn
+about, that is exactly the issue we want to read.
+
 ## Tutorial: from zero to a demo signal
 
 ### 1. Get a free MT5 demo account
