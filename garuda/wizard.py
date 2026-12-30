@@ -122,9 +122,13 @@ def explain_options():
         "Choose your DEMO capital and strategy.",
         "Demo only. Dry-run is the default; no order is sent unless "
         "you later add --execute-demo yourself.",
-        "If you run this with real money, that is entirely your own "
-        "decision and responsibility; the author is not responsible "
-        "for any losses.",
+        "Demo is the recommendation; this is not an invitation to "
+        "trade real money. But if you choose to use a real-money "
+        "account anyway, that is entirely your choice: it is your "
+        "money, your decision, and your responsibility. I cannot "
+        "and will not force my will on you. The author is not "
+        "responsible for any losses, damages, or consequences "
+        "from real-money use.",
         "",
         "Capital options: $100 / $500 / $1,000 / custom amount.",
         "Bigger demo capital does not make a strategy good; it only "
