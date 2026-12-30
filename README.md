@@ -1,5 +1,7 @@
 # Garuda MT5 Bot
 
+Built by **AKAS — Aksara Labs** (https://aksaralabs.xyz).
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A demo-only MetaTrader 5 trading bot in Python. It talks to a broker MT5
