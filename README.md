@@ -1,0 +1,129 @@
+# Garuda MT5 Bot
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+A demo-only MetaTrader 5 trading bot in Python. It talks to a broker MT5
+**Web Terminal** through the free
+[mt5direct](https://github.com/rhamaxv/mt5direct) client (MIT, installed
+from PyPI, not vendored here), so no desktop terminal is needed.
+
+> **DEMO ONLY. Not financial advice.**
+> The scalp lane uses uncapped x2 martingale. In our own historical
+> backtest that configuration went bankrupt at trade 16, and Monte Carlo
+> simulation put the bankruptcy probability at **99.69%**. Martingale
+> does not create an edge; it trades many small wins for a near-certain
+> eventual blow-up. Run this on a demo account to learn how it behaves.
+> Never run it on live money.
+>
+> This project is not affiliated with MetaQuotes. MetaTrader and MT5 are
+> trademarks of MetaQuotes Ltd.
+
+## Strategies
+
+Two independent lanes, never mixed, **max 1 open position total**:
+
+1. **Scalp (XAUUSD M15)** — MACD signal cross (EMA 12/26, signal EMA 9)
+   plus an RSI(7) direction filter (BUY only if RSI7 > 50, SELL only if
+   RSI7 < 50). Stop loss 1x ATR(14), take profit 2x ATR(14). Base lot
+   0.01; after a losing scalp close the next lot doubles with **no cap**
+   (0.01, 0.02, 0.04, ...), after a win it resets to 0.01. See the
+   bankruptcy warning above before touching this lane.
+2. **Donchian (XAUUSD + BTCUSD H1)** — Donchian-20 breakout of the
+   prior 20-bar band, flat lot 0.01, SL 1x ATR / TP 2x ATR, max risk
+   guard $40 per trade, daily stop -$40.
+
+Shared integrity guards: mandatory SL/TP with RR >= 1:2, fresh-signal
+revalidation, live-price revalidation (reject if live price is already
+beyond SL or the signal is stale by more than 0.5x ATR), a `KILL` file
+switch, fail-closed state reads (unreadable positions/PnL reject the
+order instead of guessing), and unknown symbols fail closed.
+
+## Tutorial: from zero to a demo signal
+
+### 1. Get a free MT5 demo account
+
+Pick any broker that offers MetaTrader 5 and open a **demo** account
+(no deposit). Note three things from the broker:
+
+- the **server name** (shown on the MT5 Web Terminal login screen),
+- the **web terminal host** (the domain of that login page),
+- your demo **login id** and **password**.
+
+### 2. Install
+
+```bash
+git clone https://github.com/backburner036-prog/garuda-mt5-bot.git
+cd garuda-mt5-bot
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 3. Configure (environment only, never commit secrets)
+
+```bash
+cp .env.example .env   # then fill in your DEMO values
+set -a; source .env; set +a
+```
+
+`GARUDA_DEMO_CONFIRMED=yes` is mandatory: the bot refuses to start
+without it. That is a deliberate speed bump, not a guarantee — only
+ever point it at a demo account.
+
+### 4. Check the connection and read signals (no orders)
+
+```bash
+python -m garuda check          # login + balance + open positions
+python -m garuda scalp-signal   # XAUUSD M15 MACD/RSI7 signal
+python -m garuda signal XAUUSD  # Donchian H1 signal
+python -m garuda positions
+```
+
+### 5. Dry-run an order (default, sends nothing)
+
+```bash
+python -m garuda scalp-open
+python -m garuda buy XAUUSD --lot 0.01 --sl 3690 --tp 3720
+```
+
+Order commands are dry-run unless you add `--execute-demo`. Guards are
+evaluated and logged either way (`state/orders.log`).
+
+### 6. Execute on demo (only when you understand the warning above)
+
+```bash
+python -m garuda scalp-open --execute-demo
+```
+
+### 7. Kill switch
+
+```bash
+touch state/KILL   # blocks every new order until removed
+```
+
+## Tests
+
+Pure-logic unit tests, no broker login needed:
+
+```bash
+python -m pytest tests/ -q
+# or without pytest:
+python -c "import tests.test_strategy as t; [getattr(t,n)() for n in dir(t) if n.startswith('test_')]; print('ok')"
+```
+
+## Layout
+
+- `garuda/indicators.py` — EMA, MACD cross, Wilder RSI/ATR, Donchian.
+- `garuda/strategy.py` — rules, martingale state, guards (pure, tested).
+- `garuda/config.py` — environment-only config, demo confirmation gate.
+- `garuda/client.py` — mt5direct wrapper, fail-closed state reads.
+- `garuda/bot.py` — CLI, dry-run by default.
+
+## Attribution
+
+- [mt5direct](https://github.com/rhamaxv/mt5direct) by rhamaxv, MIT
+  License — used as a pip dependency; no mt5direct code is included in
+  this repository.
+
+## License
+
+MIT, Copyright (c) 2026 AKAS. See [LICENSE](LICENSE).
