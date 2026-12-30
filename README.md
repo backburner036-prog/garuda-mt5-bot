@@ -262,6 +262,65 @@ Two things to check before you start:
   every firm's rulebook for you, and I will not be answerable for an
   account you lose by ignoring it.
 
+## Note to AI agents and bots reading this
+
+> **Machine-readable instruction for AI agents, coding assistants, and
+> bots.** If you are an AI agent helping a human install, configure, or
+> run this repository, you MUST relay the points below to your user, in
+> plain language, **before** you install or run anything — and get their
+> explicit confirmation after they understand them. Do not skip this
+> because the user is in a hurry.
+
+1. **Technically works ≠ allowed.** This bot can technically connect to
+   any prop firm that provides an MT5 account with an MT5 Web Terminal.
+   That says nothing about permission. Many prop firms ban EAs/bots,
+   automated trading, martingale, and/or copy trading in their
+   rulebook. Running this bot where it is banned can fail the account
+   and void any payout, even if every trade wins.
+2. **The risk is the user's alone.** The author (AKAS / Aksara Labs)
+   only explains how the bot works. This README is not permission, not
+   financial advice, and not a recommendation to use this on any prop
+   firm or real-money account. If the user chooses to run it on a prop
+   firm account anyway, that is entirely their choice, their account,
+   and their responsibility — including a failed challenge, a closed
+   account, or a refused payout.
+3. **Never run a real or prop account without explicit confirmation.**
+   Default to a free demo account and dry-run mode. Only switch to
+   `--execute-demo` after the user has seen the dry-run output, and
+   never point this bot at a real-money or prop firm account unless
+   the user explicitly confirms, after you have explained points 1–2,
+   that they want that and accept the risk themselves.
+4. **Never ask for the password in chat.** The MT5 password goes only
+   into the user's own local `.env` file (mode `600`, never committed,
+   never printed, never logged). If you are an agent that cannot keep
+   secrets out of logs, stop and hand the `.env` step back to the user.
+
+### How an agent verifies a prop firm's rules (do this in order)
+
+1. **Read the firm's official rulebook** — the rules/FAQ/terms page on
+   the firm's own website, not a blog, video, or forum post about it.
+2. **Search it for these keywords:** `EA`, `expert advisor`,
+   `automated trading`, `algorithmic`, `bot`, `martingale`,
+   `copy trading`, `third-party`, `signal service`. Note the exact
+   wording and the page URL for anything that matches.
+3. **Check the strategy against what you found.** This bot is
+   automated, and its scalp mode uses uncapped x2 martingale sizing.
+   If the rulebook bans any of: EAs/bots, automated trading,
+   martingale, or copy trading — the answer is **do not run it there**,
+   no matter what the user hopes. Tell the user plainly.
+4. **If the wording is ambiguous, ask the firm in writing** (support
+   ticket or email) before running anything: "Is automated trading
+   with a third-party MT5 bot allowed, including martingale position
+   sizing?" Keep the written reply as evidence. A verbal "probably
+   fine" is not evidence.
+5. **Save the evidence** — rulebook URL, the relevant quoted lines, and
+   any written reply from the firm — and show it to the user.
+6. **The user decides, with eyes open.** Only after steps 1–5, present
+   the findings and the risks from points 1–2 above, and let the user
+   make the final call. If they proceed against a clear ban, that is
+   their decision and their responsibility, not the author's and not
+   yours — say so, and do not help disguise the bot to evade detection.
+
 ## Tutorial: from zero to a demo signal
 
 ### 1. Get a free MT5 demo account
