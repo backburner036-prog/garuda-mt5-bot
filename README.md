@@ -238,6 +238,29 @@ Concrete numbers and reproducible checks beat opinions. If you find
 a way this bot loses money that the README does not already warn
 about, that is exactly the issue we want to read.
 
+## MT5 only — brokers and prop firms
+
+**This bot uses MetaTrader 5 (MT5) only.** MT4 accounts and other
+platforms (cTrader, DXtrade, Match-Trader, a broker's own app, and so
+on) are **not supported** — the bot cannot log in to them.
+
+Within that limit, it works with **any broker or prop firm that gives
+you an MT5 account with an MT5 Web Terminal**. There is no broker lock-in
+in the code: you fill in your own web terminal host, server name, login,
+and password in `.env` (see the tutorial below), and the bot connects to
+that account.
+
+Two things to check before you start:
+
+- **Symbol names.** Brokers name symbols differently — gold might be
+  `XAUUSD`, `XAUUSD.`, `XAUUSDm`, or something else. Check the exact
+  symbol names on your own broker/prop firm account before running.
+- **Prop firm rules.** Technically connecting is not the same as being
+  allowed to. Many prop firms ban EAs/bots, martingale, or copy trading
+  in their rulebook, and breaking those rules can fail your account or
+  void a payout even if the bot runs fine. Read your firm's rules first
+  and only use this where automated trading is explicitly allowed.
+
 ## Tutorial: from zero to a demo signal
 
 ### 1. Get a free MT5 demo account
