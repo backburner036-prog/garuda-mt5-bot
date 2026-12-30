@@ -260,6 +260,10 @@ Two things to check before you start:
   in their rulebook, and breaking those rules can fail your account or
   void a payout even if the bot runs fine. Read your firm's rules first
   and only use this where automated trading is explicitly allowed.
+  Checking your prop firm's rules is your job, not mine: if you break
+  them, that is your responsibility, not the author's. I cannot check
+  every firm's rulebook for you, and I will not be answerable for an
+  account you lose by ignoring it.
 
 ## Tutorial: from zero to a demo signal
 
