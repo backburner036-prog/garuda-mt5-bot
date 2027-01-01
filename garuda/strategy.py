@@ -11,6 +11,7 @@ Shared integrity guards: max 1 open position total, KILL file,
 fail-closed state reads, live-price revalidation (reject beyond
 SL or stale > 0.5x ATR). Unknown symbols fail closed.
 """
+import math
 import os
 
 CONTRACT = {"XAUUSD": 100.0, "BTCUSD": 1.0}
@@ -25,7 +26,7 @@ SCALP_COMMENT = "garuda-scalp-m15"
 
 def round_levels(direction, price, atr, tick=0.01):
     """SL 1xATR / TP 2xATR rounded to tick, RR >= 1:2 preserved."""
-    digits = 2 if tick == 0.01 else 5
+    digits = 2 if math.isclose(tick, 0.01) else 5
     if direction == "BUY":
         sl = round(price - atr, digits)
         tp = round(price + 2 * atr, digits)
