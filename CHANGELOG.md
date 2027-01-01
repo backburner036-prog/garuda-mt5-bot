@@ -4,6 +4,14 @@ All notable changes to Garuda MT5 Bot. Dates are when the change
 landed in this repository. This project is demo-only; no release
 here is financial advice or a promise of profit.
 
+## Unreleased — 2027-01-01
+
+- Mock-only test suite for the CLI order paths, client wrapper, and
+  config guards (KILL switch, max 1 position, fail-closed reads,
+  broker rejection): coverage 42% -> 97%, 40 tests, no broker or
+  network touched.
+- SonarQube Cloud + Codecov wired into CI with README badges.
+
 ## Unreleased — 2026-12-30 (after v1.0.0, same day)
 
 - Removed the stale `docs/tick-flow.svg`; the README diagram is
