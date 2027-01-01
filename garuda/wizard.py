@@ -173,8 +173,23 @@ def next_commands(strategy):
             "python -m garuda scalp-open      # dry-run, sends nothing"]
 
 
+def _safe_setup_path(path):
+    """Resolve ``path`` and require it to stay inside the cwd.
+
+    The setup path can come from CLI arguments (possibly suggested by
+    an LLM agent), so it must never overwrite files elsewhere on disk.
+    """
+    base = os.path.realpath(os.getcwd())
+    target = os.path.realpath(os.path.join(base, path))
+    if os.path.commonpath([base, target]) != base:
+        raise ValueError(
+            "setup path must stay inside the current directory")
+    return target
+
+
 def save_setup(capital, strategy, path=DEFAULT_SETUP_PATH):
     """Save the choice locally. Contains no secrets, ever."""
+    path = _safe_setup_path(path)
     level, message = capital_verdict(capital, strategy)
     data = {
         "demo_only": True,
