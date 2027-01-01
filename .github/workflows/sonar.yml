@@ -1,0 +1,37 @@
+name: SonarQube Cloud
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  sonar:
+    runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate coverage report for Sonar
+        run: |
+          pip install pytest coverage
+          coverage run --source=garuda -m pytest tests -q
+          coverage xml
+      - name: SonarQube Cloud scan
+        if: env.SONAR_TOKEN != '' && github.event_name == 'pull_request'
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      - name: SonarQube Cloud scan (main branch)
+        if: env.SONAR_TOKEN != '' && github.event_name == 'push'
+        uses: SonarSource/sonarqube-scan-action@v6
+        with:
+          args: >
+            -Dsonar.branch.name=master
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

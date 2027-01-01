@@ -2,7 +2,7 @@
 
 Built by **AKAS — Aksara Labs** (https://aksaralabs.xyz).
 
-[![PyPI](https://img.shields.io/badge/pypi-mt5direct%20v0.3.4-orange)](https://pypi.org/project/mt5direct/) [![CI](https://github.com/backburner036-prog/garuda-mt5-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/backburner036-prog/garuda-mt5-bot/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![PyPI](https://img.shields.io/badge/pypi-mt5direct%20v0.3.4-orange)](https://pypi.org/project/mt5direct/) [![CI](https://github.com/backburner036-prog/garuda-mt5-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/backburner036-prog/garuda-mt5-bot/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![codecov](https://codecov.io/gh/backburner036-prog/garuda-mt5-bot/graph/badge.svg)](https://codecov.io/gh/backburner036-prog/garuda-mt5-bot) [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=aksara-labs_garuda-mt5-bot&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=aksara-labs_garuda-mt5-bot)
 
 ![Garuda tick flow](docs/tick-flow.png)
 
