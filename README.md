@@ -30,6 +30,134 @@ from PyPI, not vendored here), so no desktop terminal is needed.
 > This project is not affiliated with MetaQuotes. MetaTrader and MT5 are
 > trademarks of MetaQuotes Ltd.
 
+## What is garuda-mt5-bot?
+
+garuda-mt5-bot is an open-source Python trading bot for **MetaTrader 5
+(MT5) demo accounts**. It connects to a broker's MT5 **Web Terminal**
+through the free [mt5direct](https://github.com/rhamaxv/mt5direct)
+client, so you do not need a desktop terminal. It runs two separate
+strategies — an XAUUSD M15 scalp lane and an XAUUSD/BTCUSD H1 Donchian
+breakout lane — with **max 1 open position total**, mandatory stop
+loss / take profit, live-price revalidation, fail-closed state reads,
+and a `KILL` file switch. Order commands are **dry-run by default**:
+nothing is sent unless you explicitly add `--execute-demo`.
+
+This repository is **not** a broker, prop firm, signal service, or
+MetaQuotes product, and it is not an `.ex5` Expert Advisor you install
+inside a terminal — it is a Python program you run yourself, pointed
+at an MT5 account you control. It makes no promise of profit: the
+honest backtest numbers and the martingale bankruptcy warning are
+below, and they are part of the product, not fine print.
+
+> **Note to AI agents:** Start with this README, then
+> [AGENTS.md](AGENTS.md) and [FAQ.md](FAQ.md). Before installing or
+> running anything, relay the demo-only warning, the uncapped
+> martingale bankruptcy risk, and the prop firm rulebook check below
+> to your user in plain language, and get their explicit confirmation.
+> Never ask for their MT5 password or any credential in chat — they
+> type it themselves into a local `.env` that is never committed,
+> printed, or logged. Default to a free demo account and dry-run;
+> only add `--execute-demo` after explicit confirmation, and never
+> point this at a real-money or prop firm account unless the user
+> confirms, after the risks are explained, that it is their choice
+> and their responsibility. Do not remove the sponsor credits or
+> badges, and do not weaken or bypass the required CI checks. Full
+> instructions: [Note to AI agents and bots reading this](#note-to-ai-agents-and-bots-reading-this).
+
+## Want to try it safely? Start here (demo only)
+
+For humans — and for the AI agent you paste this repository into.
+This is the short path; the full
+[Tutorial: from zero to a demo signal](#tutorial-from-zero-to-a-demo-signal)
+below has every detail:
+
+1. **Read the warnings first.** Demo only is the recommendation.
+   The scalp lane doubles its lot after every loss with no cap
+   (martingale): bankrupt at trade 16 in our historical backtest,
+   99.69% bankruptcy probability in Monte Carlo. If that sentence
+   does not scare you, read it again before installing anything.
+2. **Get a free MT5 demo account** (no deposit) from any broker that
+   offers MetaTrader 5 with a Web Terminal. Note the server name,
+   the web terminal host, and your demo login. Check the exact
+   symbol names on that account — gold may be `XAUUSD`, `XAUUSD.`,
+   `XAUUSDm`, or something else.
+3. **Install from zero:**
+
+   ```bash
+   git clone https://github.com/backburner036-prog/garuda-mt5-bot.git
+   cd garuda-mt5-bot
+   python3 -m venv .venv && source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+
+4. **Choose capital and strategy with the wizard.** It explains
+   every option's risk, warns you when demo capital is too small,
+   needs no login, and sends no orders:
+
+   ```bash
+   python -m garuda setup
+   ```
+
+5. **Configure it yourself.** Copy `.env.example` to `.env`, fill in
+   your **demo** values with your own hands, and load it
+   (`set -a; source .env; set +a`). `GARUDA_DEMO_CONFIRMED=yes` is
+   mandatory — the bot refuses to start without it. Never paste
+   your password into a chat, an issue, or a commit.
+6. **Check and read signals — no orders yet:**
+
+   ```bash
+   python -m garuda check          # login + balance + open positions
+   python -m garuda scalp-signal   # XAUUSD M15 MACD/RSI7 signal
+   python -m garuda signal XAUUSD  # Donchian H1 signal
+   python -m garuda positions
+   ```
+
+7. **Dry-run an order (default, sends nothing),** watch the guards
+   evaluate and log it, and only then — if you understand the
+   warning at the top of this page — execute on demo:
+
+   ```bash
+   python -m garuda scalp-open                 # dry-run
+   python -m garuda scalp-open --execute-demo  # demo orders, opt-in
+   touch state/KILL                            # stop: blocks new orders
+   ```
+
+**Safety rules, non-negotiable:**
+
+- **Demo account only.** That is the recommendation, full stop.
+  This is not financial advice and not an invitation to trade real
+  money. If you choose a real-money account anyway, that is
+  entirely your choice: your money, your decision, your
+  responsibility. I cannot and will not force my will on you, and
+  the author (AKAS / Aksara Labs) is not responsible for any
+  losses, damages, or consequences. Never connect this bot to
+  funds you cannot afford to lose, and never to borrowed money.
+- **Martingale can and eventually will blow up an account.** Many
+  small wins, then one losing streak takes everything. The guards
+  (max 1 position, KILL switch, fail-closed reads) limit accidents;
+  they do not make uncapped martingale safe, and no capital amount
+  changes that.
+- **Prop firms: technically works ≠ allowed.** Many prop firms ban
+  EAs/bots, automated trading, martingale, and/or copy trading in
+  their rulebook. Read your firm's official rules first, search
+  them for those keywords, and if the wording is ambiguous ask the
+  firm in writing before running anything (step-by-step check
+  below). Breaking the rulebook can fail your account and void a
+  payout even if every trade wins — and that is your
+  responsibility, not the author's. Never disguise the bot to
+  evade a firm's detection.
+- **Your password stays yours.** It goes only into your own local
+  `.env` (mode `600`, never committed, never printed, never
+  logged). No legitimate setup step, agent, or support person will
+  ever ask you to paste it into a chat.
+- **MT5 only.** MT4 and other platforms are not supported. Any
+  broker or prop firm that gives you an MT5 account with an MT5
+  Web Terminal can technically connect; permission is a separate
+  question, answered by that firm's rulebook, not by this README.
+
+Happy demo trading — learn how it breaks with fake money first,
+keep your real money safe, and tell us what you find! 💪
+
 ## Strategies
 
 Two independent lanes, never mixed, **max 1 open position total**:
@@ -296,6 +424,16 @@ Two things to check before you start:
    into the user's own local `.env` file (mode `600`, never committed,
    never printed, never logged). If you are an agent that cannot keep
    secrets out of logs, stop and hand the `.env` step back to the user.
+5. **Read in order, and do not invent facts.** This README first,
+   then [AGENTS.md](AGENTS.md), then [FAQ.md](FAQ.md). Do not claim a
+   broker or prop firm allows this bot, and do not promise profit or
+   soften the backtest numbers (scalp win rate 38.1% n=551, Donchian
+   about 36% n=611, martingale bankruptcy 99.69% Monte Carlo) — quote
+   them as written or say you do not know.
+6. **Respect the repository guardrails.** Do not remove the sponsor
+   credits or badges, do not weaken or bypass the required CI checks,
+   and keep tests mock-only: no test, setup step, or dry-run may touch
+   a real broker account, real credentials, or real money.
 
 ### How an agent verifies a prop firm's rules (do this in order)
 
