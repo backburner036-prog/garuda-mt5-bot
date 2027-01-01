@@ -181,7 +181,7 @@ def _safe_setup_path(path):
     """
     base = os.path.realpath(os.getcwd())
     target = os.path.realpath(os.path.join(base, path))
-    if os.path.commonpath([base, target]) != base:
+    if target != base and not target.startswith(base + os.sep):
         raise ValueError(
             "setup path must stay inside the current directory")
     return target
