@@ -6,6 +6,25 @@ here is financial advice or a promise of profit.
 
 ## Unreleased — 2027-01-01
 
+- README agent guide, mirroring the taskmarket-visualizer pattern:
+  "What is garuda-mt5-bot?" up front, a short "Note to AI agents"
+  blockquote (read README -> AGENTS.md -> FAQ.md, relay demo-only /
+  martingale / prop firm rulebook risks before installing, never ask
+  for the password in chat, dry-run first, keep sponsor credits and
+  required CI checks), and a "Want to try it safely? Start here
+  (demo only)" numbered path from zero — free MT5 demo, clone/install,
+  setup wizard, self-filled `.env`, check/signals, dry-run, then
+  `--execute-demo` only on explicit confirmation, plus the KILL
+  switch. Safety rules stated non-negotiable: demo-only
+  recommendation, uncapped martingale blow-up, real-money use is the
+  user's own choice and responsibility (author not liable, not
+  financial advice), prop firm rulebook check (technically works is
+  not permission; banned EA/martingale/copy trading can fail the
+  account and void payout), password never in chat. The detailed
+  "Note to AI agents and bots reading this" section gained read-order
+  / no-invented-facts and repository-guardrail points. No code,
+  strategy, or account behavior changed.
+
 - Mock-only test suite for the CLI order paths, client wrapper, and
   config guards (KILL switch, max 1 position, fail-closed reads,
   broker rejection): coverage 42% -> 97%, 40 tests, no broker or
