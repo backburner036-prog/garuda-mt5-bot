@@ -121,7 +121,8 @@ def main(argv=None):
     p_setup.add_argument("--strategy", choices=sorted(wizard.STRATEGIES),
                          default=None, help="skip the prompt")
     p_setup.add_argument("--config", default=wizard.DEFAULT_SETUP_PATH,
-                         help="where to save the local setup JSON")
+                         help="where to save the local setup JSON "
+                         "(inside the current directory)")
     p_setup.add_argument("--yes", action="store_true",
                          help="save without the confirmation prompt")
     sub.add_parser("check")
